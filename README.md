@@ -8,7 +8,7 @@ Annam is **not** a delivery, ordering or marketplace app.
 
 ## Pages
 
-- `/` – the premium one-page site (rotating dish table, set-your-table planner, kitchen recommendations, 3D menu book, impact and kitchen log)
+- `/` – the one-page site, restyled in the DIURNE style from Scrolltide: a WebGL travertine table with a brass sundial that casts real shadows, a sky that changes with the meal (breakfast dawn, lunch noon, snacks golden hour, dinner dusk), a split-flap board showing that meal's real eat/skip headcount, and a tapped dish that lifts toward you. Below it: set-your-table planner, kitchen recommendations, dish reel, 3D menu book, impact and kitchen log. Content, state (`annam_v2`) and every button/form are unchanged.
 - `/app/` – the full Annam app with the immersive 3D intro
 - `/restaurant/` – a separate fictional restaurant demo (style study, not part of Annam)
 
@@ -62,6 +62,10 @@ One self-contained `index.html` (about 1 MB: Three.js is about 600 KB, plus the 
 ## Multi-user sync
 
 Right now each device keeps its own data, so students and the kitchen on different phones do not see each other's responses. Real live headcounts need a shared database (for example Supabase or Firebase): replace `load()` / `save()` in the script with calls to the backend and subscribe to response changes.
+
+## Home page tech (`/`)
+
+`index.html` + `js/diurne.js` + `vendor/` (Three.js r149, GSAP + ScrollTrigger, Lenis, all local, no CDN). The original vanilla script still owns all state and logic; `js/diurne.js` only renders the hero in WebGL, drives the split-flap board from the real `tally()`, and adds GSAP reveals and Lenis smooth scrolling (off on touch devices and with reduced motion). Without WebGL the original 2D rotating table is used. Fonts: Fraunces and Inter (Google Fonts, with system fallbacks).
 
 ## Run it
 
