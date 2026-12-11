@@ -48,13 +48,26 @@
     });
   })();
 
-  /* ───────── five steps ───────── */
+  /* ───────── five steps: one line, one screen ───────── */
   (function steps() {
-    const ol = el("stp5"); if (!ol) return; const li = [...ol.children];
-    const set = i => { li.forEach((s, j) => s.classList.toggle("on", j === i)); ol.style.setProperty("--sp", (i / (li.length - 1) * 100) + "%"); };
-    set(0);
-    if (g && ST && !reduce) ST.create({ trigger: ol, start: "top 70%", end: "bottom 45%", onUpdate: s => set(Math.min(li.length - 1, Math.floor(s.progress * li.length))) });
-    li.forEach((s, i) => s.addEventListener("pointerenter", () => set(i)));
+    const box = el("path5"), svg = el("p5s"), base = el("p5b"), fill = el("p5f"), ol = el("stp5"), sec = el("steps"); if (!box) return;
+    const li = [...ol.children], F = [.07, .285, .5, .715, .93]; let len = 1, prog = 0;
+    function layout() {
+      const w = box.clientWidth, h = box.clientHeight, vert = innerWidth <= 760; let d;
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      const xs = [.1, .3, .5, .7, .9]; let pts;
+      if (vert) { const L = 34, R = 62; pts = [0, 1, 2, 3, 4].map(i => [i % 2 ? R : L, h * (.06 + i * .22)]); d = `M${L},0`; let px = L, py = 0; pts.forEach(([x, y]) => { d += ` C${px},${py + (y - py) / 2} ${x},${py + (y - py) / 2} ${x},${y}`; px = x; py = y; }); d += ` L${px},${h}`; }
+      else { pts = xs.map((f, i) => [w * f, h * (i % 2 ? .74 : .26)]); d = `M0,${h / 2}`; let px = 0, py = h / 2; pts.forEach(([x, y]) => { const m = (x - px) / 2; d += ` C${px + m},${py} ${x - m},${y} ${x},${y}`; px = x; py = y; }); d += ` C${px + (w - px) / 2},${py} ${px + (w - px) / 2},${h / 2} ${w},${h / 2}`; }
+      base.setAttribute("d", d); fill.setAttribute("d", d); len = fill.getTotalLength(); fill.style.strokeDasharray = len;
+      const smp = []; for (let k = 0; k <= 600; k++) smp.push(fill.getPointAtLength(len * k / 600));
+      li.forEach((n, i) => { const [x, y] = pts[i]; let bk = 0, bd = 1e9; smp.forEach((q, k) => { const dd = (q.x - x) ** 2 + (q.y - y) ** 2; if (dd < bd) { bd = dd; bk = k; } }); n.dataset.f = bk / 600; n.style.left = x + "px"; n.style.top = y + "px"; n.classList.toggle("up", !vert && i % 2 === 0); n.classList.toggle("dn", !vert && i % 2 === 1); });
+      draw(prog);
+    }
+    function draw(p) { prog = p; fill.style.strokeDashoffset = len * (1 - p); li.forEach(n => n.classList.toggle("on", p >= +n.dataset.f - .01)); }
+    layout(); addEventListener("resize", layout); document.fonts && document.fonts.ready.then(layout);
+    if (g && ST && !reduce) {
+      ST.create({ trigger: sec, start: "top top", end: () => "+=" + (innerWidth <= 760 ? innerHeight * 1.2 : innerHeight * 2.2), pin: innerWidth > 760, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: s => draw(Math.min(1, s.progress * 1.04)) });
+    } else draw(1);
   })();
 
   /* ───────── ready board (step 4) ───────── */
@@ -82,10 +95,9 @@
   (function gallery() {
     const grid = el("galGrid"), tog = el("galTog"), box = el("gal"); if (!grid) return;
     const cap = {}; D.forEach(d => cap[d.kind] = [d.name, MENU.find(x => x.id === d.m).name]);
-    const kinds = ["poha", "idli", "dalt", "samosa", "pbm", "chai", "roti", "jeera", "sprouts", "aloogobi", "naan", "jamun", "salad", "chutney", "rice", "tea"];
+    const kinds = ["poha", "dalt", "idli", "pbm", "samosa", "naan", "chai", "jamun", "roti", "sprouts", "salad", "jeera", "aloogobi", "chutney", "rice", "tea"];
     const items = kinds.filter(k => cap[k]).map(k => ({ src: "img/gallery/" + k + ".webp", t: cap[k][0], s: cap[k][1] }));
-    [["b", "Breakfast"], ["l", "Lunch"], ["s", "Snacks"], ["d", "Dinner"]].forEach(([id, n]) => items.splice(id === "b" ? 2 : id === "l" ? 6 : id === "s" ? 9 : 12, 0, { src: IMG[id], t: n + " at the mess", s: "From the mess" }));
-    grid.innerHTML = items.map((x, i) => `<figure class="gi ${i < 7 ? "g" + (i + 1) : "x"}" tabindex="0" role="button" aria-label="Open photo: ${esc(x.t)}"><img src="${x.src}" alt="${esc(x.t)}" loading="lazy" decoding="async"><figcaption>${esc(x.t)}<small>${esc(x.s)}</small></figcaption></figure>`).join("");
+        grid.innerHTML = items.map((x, i) => `<figure class="gi ${i < 8 ? "" : "x"}" tabindex="0" role="button" aria-label="Open photo: ${esc(x.t)}"><img src="${x.src}" alt="${esc(x.t)}" loading="lazy" decoding="async"><figcaption>${esc(x.t)}<small>${esc(x.s)}</small></figcaption></figure>`).join("");
     const lb = document.createElement("div"); lb.className = "gal-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo");
     lb.innerHTML = '<button type="button" aria-label="Close photo">✕</button><div><img alt=""><p></p></div>'; document.body.appendChild(lb);
     const close = () => { lb.classList.remove("on"); window.__lenis && window.__lenis.start(); };
@@ -101,89 +113,41 @@
     });
   })();
 
-  /* ───────── chapter 04: dish ribbons → menu book, one sideways flow ───────── */
+  /* ───────── chapter 04: one ribbon, sideways ───────── */
   (function flow() {
-    const flow4 = el("flow4"), track = flow4 && flow4.querySelector(".f4track"), rbox = el("ribbons"); if (!flow4 || !rbox) return;
-    const list = el("rbl"), bar = el("f4p"), dishes = el("dishes");
-    const ID = k => D.find(d => d.id === k);
-    const ids = new Map(); D.forEach(d => ids.set(d.id, d));
-    const rows = MENU.map((m, mi) => {
-      const ds = D.filter(d => d.m === m.id);
-      const w = document.createElement("div"); w.className = "rbw"; w.innerHTML = `<span class="lb">${esc(m.name)} · ${fmt(m.start)}</span><svg role="presentation" aria-hidden="true"><path fill="none"></path><text xml:space="preserve"><textPath></textPath></text></svg>`;
-      rbox.appendChild(w);
-      return { m, ds, w, svg: w.querySelector("svg"), path: w.querySelector("path"), tp: w.querySelector("textPath"), dir: mi % 2 ? -1 : 1, u: 1000 };
-    });
-    list.innerHTML = D.map(d => `<li><button type="button" data-d="${d.id}">${esc(d.name)}: ${esc(d.ing.slice(0, 3).join(", "))}</button></li>`).join("");
-    list.addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) openMod(ids.get(b.dataset.d)); });
-    const preview = d => { el("rbi").src = "img/food/" + d.kind + ".webp"; el("rbn").textContent = d.name; el("rbm").textContent = mealById(d.m).name; };
-    preview(D[0]);
-    const idn = d => d.ing.slice(0, 3).join(" · ");
+    const flow4 = el("flow4"), track = el("rbt"), list = el("rbi"); if (!flow4 || !track) return;
+    const svg = el("rbs"), pb = el("rbB"), pf = el("rbF"), bar = el("f4p"), dishes = el("dishes");
+    window.measureReel = function () { dishes.style.height = ""; }; window.reelLoop = function () {}; dishes.style.height = "";
+    const order = ["b", "l", "s", "d"], ds = D.slice().sort((a, b) => order.indexOf(a.m) - order.indexOf(b.m));
+    list.innerHTML = ds.map(d => `<li data-d="${d.id}"><button type="button" class="rbd"><img src="img/food/${d.kind}.webp" alt="" width="300" height="300" loading="lazy" decoding="async"><b>${esc(d.name)}</b><small>${esc(mealById(d.m).name)}</small></button></li>`).join("") + `<li class="end"><a class="rb-end" href="#menu">Menu book ↓</a></li>`;
+    const lis = [...list.children]; let dist = 0, len = 1, cx = [];
     function layout() {
-      rows.forEach((r, i) => {
-        const h = r.w.clientHeight || 100, W = r.w.clientWidth * 150 / h, sc = 150 / h; r.W = W;
-        r.svg.setAttribute("viewBox", `0 0 ${W.toFixed(0)} 150`); r.svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-        r.svg.style.width = "100%"; r.svg.style.left = "0"; r.svg.style.transform = "none";
-        const up = i % 2 ? 1 : -1; let d = "M-300,78"; for (let x = -300, s = 0; x < W + 600; x += 360, s++) d += ` Q${x + 180},${78 + up * (s % 2 ? -1 : 1) * 62} ${x + 360},78`.replace(/Q(\S+),(\S+)/, (a, b, c) => `Q${b},${c}`);
-        r.path.setAttribute("d", d); const pid = "rbp" + i; r.path.id = pid; r.tp.setAttribute("href", "#" + pid);
-        const unit = r.ds.map(x => `<tspan class="rn" data-d="${x.id}" role="presentation">${esc(x.name)}</tspan><tspan class="ri" dx="14"> ${esc(idn(x))} </tspan><tspan class="rsep" dx="12">✦</tspan><tspan dx="22"> </tspan>`).join("");
-        r.tp.innerHTML = unit; const probe = r.tp.getComputedTextLength() || 1500; r.u = probe;
-        const reps = Math.ceil((W + 900) / probe) + 1; r.tp.innerHTML = unit.repeat(reps);
-      });
+      const m = mob(), stage = track.parentElement, H = stage.clientHeight, vw = innerWidth;
+      const ps = Math.max(86, Math.min(m ? 120 : 170, (H - 90) * (m ? .5 : .46))); track.style.setProperty("--ps", ps + "px");
+      const X = ps * (m ? 1.75 : 1.9), A = Math.max(20, (H - ps - 70) / 2), mid = H * .5 - 14, x0 = vw * (m ? .22 : .16);
+      const pts = ds.map((d, i) => [x0 + i * X, mid + (i % 2 ? A : -A)]); const last = pts[pts.length - 1], endX = last[0] + X * 1.1;
+      let dd = `M0,${mid} C${x0 * .5},${mid} ${x0 * .5},${pts[0][1]} ${pts[0][0]},${pts[0][1]}`;
+      for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [c, e] = pts[i], h = (c - a) / 2; dd += ` C${a + h},${b} ${c - h},${e} ${c},${e}`; }
+      dd += ` C${last[0] + X * .5},${last[1]} ${endX - X * .4},${mid} ${endX},${mid}`;
+      const W = endX + vw * .18; track.style.width = W + "px"; svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+      pb.setAttribute("d", dd); pf.setAttribute("d", dd); len = pf.getTotalLength(); pf.style.strokeDasharray = len;
+      cx = pts.map(p => p[0]); cx.push(endX);
+      lis.forEach((li, i) => { const p = i < pts.length ? pts[i] : [endX, mid]; li.style.left = p[0] + "px"; li.style.top = p[1] + "px"; });
+      dist = Math.max(1, W - vw); return dist;
     }
-    layout(); document.fonts && document.fonts.ready.then(() => { layout(); ST && ST.refresh(); });
-    rbox.addEventListener("click", e => { const t = e.target.closest(".rn"); if (t) openMod(ids.get(t.dataset.d)); });
-    rbox.addEventListener("pointerover", e => { const t = e.target.closest(".rn"); if (t) preview(ids.get(t.dataset.d)); });
-    let prog = 0, vis = false;
-    const tick = t => {
-      if (!vis) return;
-      rows.forEach((r, i) => {
-        const drift = reduce ? 0 : t * 22, p = ((drift + prog * r.u * 1.4) % r.u + r.u) % r.u;
-        const off = r.dir > 0 ? -p : p - r.u; r.tp.setAttribute("startOffset", off.toFixed(1));
-      });
-    };
-    g && g.ticker.add(time => tick(time));
-
-    /* sideways pin: A ribbons → B slide → C book */
-    const A = .30, B = .42; let st = null;
-    const seg = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
-    const ease = x => x * x * (3 - 2 * x);
+    layout();
     function apply(p) {
-      prog = p; const sl = ease(seg(p, A, B));
-      track.style.transform = `translate3d(${(-sl * innerWidth).toFixed(1)}px,0,0)`;
+      const x = -p * dist; track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+      pf.style.strokeDashoffset = len * (1 - Math.min(1, (p * dist + innerWidth * .5) / (dist + innerWidth * .5 - innerWidth * .18)));
       bar.style.width = (p * 100).toFixed(1) + "%";
-      window.__force = seg(p, B, 1) * N;
+      const c = p * dist + innerWidth * .5; lis.forEach((li, i) => li.classList.toggle("on", Math.abs(cx[i] - c) < 110 && i < ds.length));
     }
-    window.sizeBook = function () {
-      const vw = innerWidth, vh = innerHeight, m = mob(); let pw;
-      if (m) { pw = Math.min(vw * .9, vh * .46); PH = Math.min(pw * 1.42, vh * .62); pw = Math.min(pw, PH / 1.3); } else { PH = Math.min(vh * .64, 560); pw = Math.min(vw * .4, PH * .88); }
-      PW = pw; const s = bw.style; s.setProperty("--pw", pw + "px"); s.setProperty("--ph", PH + "px"); s.setProperty("--vw", (m ? pw : pw * 2) + "px"); view.style.overflow = m ? "hidden" : "visible"; bw.style.height = "";
-      if (st) { bTop = st.start + (st.end - st.start) * B; bSpan = (st.end - st.start) * (1 - B); }
-      bLast = -1;
-    };
-    window.measureReel = function () { dishes.style.height = ""; };
-    window.reelLoop = function () {};
-    window.bookLoop = function () {
-      requestAnimationFrame(window.bookLoop); bTarget = window.__force != null ? window.__force : 0;
-      bp += (bTarget - bp) * (RM ? 1 : .12); if (Math.abs(bTarget - bp) < .002) bp = bTarget; if (bp !== bLast) { bLast = bp; drawBook(); }
-    };
-    dishes.style.height = "";
+    list.addEventListener("click", e => { const li = e.target.closest("li[data-d]"); if (li && e.target.closest("button")) openMod(D.find(d => d.id === li.dataset.d)); });
     if (g && ST) {
-      st = ST.create({
-        trigger: flow4, start: "top top", end: () => "+=" + Math.round(innerHeight * (mob() ? 2.2 : 2.6) + innerWidth * .9 + innerHeight * N * .7), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
-        onUpdate: s => apply(s.progress), onRefresh: s => { apply(s.progress); window.sizeBook(); vis = true; },
-        onToggle: s => vis = s.isActive || true
-      });
-      new IntersectionObserver(e => vis = e[0].isIntersecting, { rootMargin: "200px" }).observe(flow4);
-      addEventListener("resize", () => { layout(); });
-      window.sizeBook(); apply(st.progress); ST.refresh();
-      /* anchors into the pinned flow: #dishes and #menu are positions in the scroll, not in the page */
-      document.addEventListener("click", e => {
-        const a = e.target.closest('a[href="#dishes"],a[href="#menu"],a[href="#flow4"]'); if (!a) return;
-        e.preventDefault(); e.stopImmediatePropagation(); const h = a.getAttribute("href");
-        const y = h === "#menu" ? st.start + (st.end - st.start) * (B + .02) : st.start + 1;
-        window.__lenis ? window.__lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
-        history.replaceState(null, "", h);
-      }, true);
+      const st = ST.create({ trigger: flow4, start: "top top", end: () => "+=" + Math.round(layout()), pin: true, scrub: .7, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: s => apply(s.progress), onRefresh: s => apply(s.progress) });
+      ST.addEventListener("refresh", () => { try { sizeBook(); } catch (_) {} });
+      document.fonts && document.fonts.ready.then(() => ST.refresh()); addEventListener("load", () => ST.refresh());
+      apply(st.progress);
     }
   })();
 
