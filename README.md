@@ -67,6 +67,10 @@ Right now each device keeps its own data, so students and the kitchen on differe
 
 `index.html` + `js/diurne.js` + `vendor/` (Three.js r149, GSAP + ScrollTrigger, Lenis, all local, no CDN). The original vanilla script still owns all state and logic; `js/diurne.js` only renders the hero in WebGL, drives the split-flap board from the real `tally()`, and adds GSAP reveals and Lenis smooth scrolling (off on touch devices and with reduced motion). Without WebGL the original 2D rotating table is used. Fonts: Fraunces and Inter (Google Fonts, with system fallbacks).
 
+## Section flow (`js/flow.js`)
+
+Presentation only, no app logic: numbered chapters, wave joins between sections, a "what's next" bridge at the end of each chapter, a chapter rail and scroll progress line, and a footer with the full Annam wordmark.
+
 ## Run it
 
 ```bash
