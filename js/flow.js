@@ -18,7 +18,7 @@
 
   /* waves: previous chapter's colour flows into the next */
   const WAVE = '<svg viewBox="0 0 1440 56" preserveAspectRatio="none" focusable="false"><path fill="currentColor" d="M0 0H1440V24C1200 58 960 -6 720 26S240 58 0 16Z"/></svg>';
-  [...CH.slice(1).map(c => c[0]).filter(i => i !== "dishes" && i !== "menu"), "end"].forEach(id => {
+  [...CH.slice(1).map(c => c[0]).filter(i => i !== "dishes"), "end"].forEach(id => {
     const s = el(id); if (!s || s.querySelector(":scope>.wv")) return;
     if (getComputedStyle(s).position === "static") s.style.position = "relative";
     const w = document.createElement("div"); w.className = "wv"; w.setAttribute("aria-hidden", "true"); w.innerHTML = WAVE; s.prepend(w);
