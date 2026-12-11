@@ -255,6 +255,7 @@ img.pp{display:block;aspect-ratio:1;object-fit:contain;pointer-events:none;-webk
 .dr img.pp{position:absolute;right:-6%;bottom:56px;height:62%;width:auto;filter:drop-shadow(0 16px 16px rgba(0,0,0,.4))}
 .mc .pl>img.pp{width:100%;height:100%;animation:spn 90s linear infinite;filter:drop-shadow(0 20px 24px rgba(10,11,18,.35))}
 .ch2 img.pp{width:100%;height:auto}
+.rst{display:block;margin:14px auto 0;padding:10px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.35);color:#fff;font:700 11px var(--wide);letter-spacing:.16em;text-transform:uppercase;background:transparent;transition:background .2s}.rst:hover{background:rgba(255,255,255,.14)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="bl"><feGaussianBlur stdDeviation="4"/></filter>
@@ -284,7 +285,7 @@ img.pp{display:block;aspect-ratio:1;object-fit:contain;pointer-events:none;-webk
 <section class="sec own" id="own"><div class="ctr rv"><div class="eyebrow">Your day</div><h2 class="h">Set your <em>own table</em></h2><p class="sub">Tell the mess before each meal: I'll eat, or I'll skip. Your table fills with only what you'll actually eat, and the kitchen cooks to the count.</p></div>
 <div class="grid"><div class="t2" id="t2"><div class="empty" id="t2e">Nothing answered yet</div></div>
 <div class="side"><div class="days" id="odays" role="group" aria-label="Day"></div><div id="olist" style="display:grid;gap:10px"></div>
-<div class="ticket" aria-live="polite"><h5>Your day</h5><ul id="tl"></ul><div class="tt"><span>Eating / skipping</span><b id="tt">0 / 0</b></div><a class="btn y" href="#kitchen" style="width:100%">See what the kitchen cooks</a><p class="e" style="margin-top:10px">A skip is an intention signal for the kitchen, not proof that food was saved. Saved food is only counted from kitchen logs.</p></div></div></div></section>
+<div class="ticket" aria-live="polite"><h5>Your day</h5><ul id="tl"></ul><div class="tt"><span>Eating / skipping</span><b id="tt">0 / 0</b></div><a class="btn y" href="#kitchen" style="width:100%">See what the kitchen cooks</a><p class="e" style="margin-top:10px">A skip is an intention signal for the kitchen, not proof that food was saved. Saved food is only counted from kitchen logs.</p><button type="button" class="rst" id="rst">Reset my choices</button></div></div></div></section>
 
 <section class="kit" id="kitchen"><div class="hd"><img id="kimg" alt="" loading="lazy"><div class="rv"><div class="eyebrow">The kitchen</div><h2>Cook to the <em>headcount</em>, not a guess</h2><a class="btn y" href="#impact">Log what you cooked</a></div></div>
 <div class="combos" id="combos"></div><div class="ctrl"><div class="seg2" role="group" aria-label="Day"><button id="kd0" aria-pressed="true">Today</button><button id="kd1" aria-pressed="false">Tomorrow</button></div>
@@ -665,4 +666,5 @@ let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(boot,150)})
 renderDays();refresh();layout();boot();auto();reelLoop();bookLoop();
 window.__ann={dbg:()=>({bVis,bTop,bSpan,bTarget,bp,bLast,PW,PH}),goTo,goPage,get cur(){return cur},get bp(){return bp},S:()=>S,respond};
 </script>
+<script>$("#rst").onclick=()=>{try{localStorage.removeItem(K)}catch(e){}location.reload()}</script>
 <script src="js/diurne.js"></script></body></html>
