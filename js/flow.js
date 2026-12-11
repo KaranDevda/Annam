@@ -3,8 +3,8 @@
 (() => {
   "use strict";
   const CH = [
-    ["top", "The table"], ["own", "Your day"], ["kitchen", "The kitchen"], ["dine", "The mess"], ["dishes", "Every dish"],
-    ["offers", "Why Annam"], ["menu", "Menu book"], ["fire", "Guess & Count"], ["nights", "The rhythm"], ["impact", "Impact"]
+    ["top", "The table"], ["own", "Your day"], ["steps", "Five steps"], ["kitchen", "The kitchen"], ["dine", "The mess"], ["dishes", "Every dish"],
+    ["menu", "Menu book"], ["offers", "Why Annam"], ["fire", "Guess & Count"], ["nights", "The rhythm"], ["impact", "Impact"]
   ];
   const el = id => document.getElementById(id);
   const pad2 = n => String(n).padStart(2, "0");
@@ -18,7 +18,7 @@
 
   /* waves: previous chapter's colour flows into the next */
   const WAVE = '<svg viewBox="0 0 1440 56" preserveAspectRatio="none" focusable="false"><path fill="currentColor" d="M0 0H1440V24C1200 58 960 -6 720 26S240 58 0 16Z"/></svg>';
-  [...CH.slice(1).map(c => c[0]), "end"].forEach(id => {
+  [...CH.slice(1).map(c => c[0]).filter(i => i !== "dishes" && i !== "menu"), "end"].forEach(id => {
     const s = el(id); if (!s || s.querySelector(":scope>.wv")) return;
     if (getComputedStyle(s).position === "static") s.style.position = "relative";
     const w = document.createElement("div"); w.className = "wv"; w.setAttribute("aria-hidden", "true"); w.innerHTML = WAVE; s.prepend(w);
@@ -26,10 +26,10 @@
 
   /* bridges: one line of story and a way to the next chapter */
   const BR = {
-    own: ["Your answers become the kitchen's headcount.", "See the kitchen", "kitchen"],
+    own: ["Answers are only step one. Here is the whole day.", "Five steps", "steps"],
+    steps: ["Step three is where the kitchen takes over.", "The kitchen", "kitchen"],
     kitchen: ["The kitchen cooks four meals a day, each to its own count.", "Meet the mess", "dine"],
-    dine: ["Here is every dish on those four plates.", "On the menu", "dishes"],
-    offers: ["Prefer it on paper? Open the book.", "The menu book", "menu"],
+    offers: ["Now the numbers behind the plates.", "Guess & count", "fire"],
     fire: ["Every meal also has its own rhythm.", "The rhythm", "nights"],
     nights: ["And the numbers that prove it, honestly.", "Impact", "impact"]
   };

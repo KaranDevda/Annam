@@ -48,10 +48,10 @@
   } catch (e) { gl = null; }
 
   const SKY = {
-    b: { az: -62, el: 30, top: "#37497f", bot: "#f2a26a", sun: "#ffc79a", si: 1.5, hs: "#ffd6b8", hg: "#6b5448", hi: .55, night: 0 },
-    l: { az: 14, el: 48, top: "#2a68ad", bot: "#aad3ee", sun: "#fff3d8", si: 1.1, hs: "#c4dcf5", hg: "#8a7a5e", hi: .5, night: 0 },
-    s: { az: 58, el: 27, top: "#4f3a6d", bot: "#f3a257", sun: "#ffb56a", si: 1.55, hs: "#ffd29c", hg: "#6a5240", hi: .5, night: 0 },
-    d: { az: -38, el: 36, top: "#0d1027", bot: "#3b3562", sun: "#a9b8ff", si: .85, hs: "#7384c8", hg: "#2c2c46", hi: .5, night: 1 }
+    b: { az: -62, el: 30, top: "#312e33", bot: "#a08a6f", sun: "#d2c8bd", si: 1.4, hs: "#d2c8bd", hg: "#843613", hi: .55, night: 0 },
+    l: { az: 14, el: 48, top: "#a08a6f", bot: "#d2c8bd", sun: "#d2c8bd", si: 1.1, hs: "#d2c8bd", hg: "#a08a6f", hi: .5, night: 0 },
+    s: { az: 58, el: 27, top: "#843613", bot: "#cb6d0f", sun: "#cb6d0f", si: 1.5, hs: "#d2c8bd", hg: "#843613", hi: .5, night: 0 },
+    d: { az: -38, el: 36, top: "#1d1b1f", bot: "#312e33", sun: "#a08a6f", si: .8, hs: "#a08a6f", hg: "#1d1b1f", hi: .5, night: 1 }
   };
   const skyOf = () => SKY[mealOf(HERO[cur]).id];
 
@@ -84,36 +84,36 @@
     Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 2, far: 50 });
     sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; sun.shadow.radius = 4;
     scene.add(sun, sun.target);
-    const hemi = new THREE_.HemisphereLight(0xffffff, 0x886644, .7); scene.add(hemi);
+    const hemi = new THREE_.HemisphereLight(0xffffff, 0xa08a6f, .7); scene.add(hemi);
 
     /* travertine */
     function travertine() {
       const c = document.createElement("canvas"); c.width = c.height = 1024;
-      const g = c.getContext("2d"); g.fillStyle = "#e7dac0"; g.fillRect(0, 0, 1024, 1024);
+      const g = c.getContext("2d"); g.fillStyle = "#d2c8bd"; g.fillRect(0, 0, 1024, 1024);
       let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
       for (let i = 0; i < 380; i++) {
         const y = r() * 1024, h = .6 + r() * 7;
-        g.fillStyle = `rgba(${150 + r() * 50 | 0},${118 + r() * 40 | 0},${78 + r() * 34 | 0},${.04 + r() * .13})`;
+        g.fillStyle = `rgba(${150 + r() * 20 | 0},${128 + r() * 20 | 0},${100 + r() * 20 | 0},${.04 + r() * .13})`;
         g.fillRect(0, y, 1024, h);
       }
       for (let i = 0; i < 90; i++) {
-        const y = r() * 1024; g.fillStyle = `rgba(255,248,230,${.08 + r() * .16})`; g.fillRect(0, y, 1024, .8 + r() * 2);
+        const y = r() * 1024; g.fillStyle = `rgba(210,200,189,${.08 + r() * .16})`; g.fillRect(0, y, 1024, .8 + r() * 2);
       }
       for (let i = 0; i < 620; i++) {
         const x = r() * 1024, y = r() * 1024, w = 2 + r() * 10, h = .8 + r() * 2.2;
-        g.fillStyle = `rgba(112,84,52,${.18 + r() * .3})`; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, 6.3); g.fill();
+        g.fillStyle = `rgba(132,54,19,${.18 + r() * .3})`; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, 6.3); g.fill();
       }
       const t = new THREE_.CanvasTexture(c); t.encoding = THREE_.sRGBEncoding; t.anisotropy = aniso; return t;
     }
     const tTex = travertine();
     const TR = 3.55;
     const tableMat = new THREE_.MeshStandardMaterial({ map: tTex, roughness: .88, metalness: 0 });
-    const sideMat = new THREE_.MeshStandardMaterial({ color: 0xcdbd9c, roughness: .9 });
+    const sideMat = new THREE_.MeshStandardMaterial({ color: 0xa08a6f, roughness: .9 });
     const table = new THREE_.Mesh(new THREE_.CylinderGeometry(TR, TR - .08, .42, 96), [sideMat, tableMat, sideMat]);
     table.position.y = -.21; table.receiveShadow = true; table.castShadow = true; scene.add(table);
 
-    const brass = new THREE_.MeshPhongMaterial({ color: 0xc79a45, specular: 0xfff0c0, shininess: 90 });
-    const brassDark = new THREE_.MeshPhongMaterial({ color: 0x8c6a2c, specular: 0xd8b878, shininess: 40 });
+    const brass = new THREE_.MeshPhongMaterial({ color: 0xcb6d0f, specular: 0xd2c8bd, shininess: 90 });
+    const brassDark = new THREE_.MeshPhongMaterial({ color: 0x843613, specular: 0xa08a6f, shininess: 40 });
     const inlay = new THREE_.Mesh(new THREE_.TorusGeometry(TR - .22, .018, 8, 160), brass);
     inlay.rotation.x = Math.PI / 2; inlay.position.y = .004; scene.add(inlay);
 
@@ -128,7 +128,7 @@
     /* sundial (fixed, does not turn with the ring) */
     const dial = new THREE_.Group(); scene.add(dial);
     const DR = 1.12;
-    const dplate = new THREE_.Mesh(new THREE_.CylinderGeometry(DR, DR + .04, .07, 64), new THREE_.MeshStandardMaterial({ color: 0xd3c3a2, roughness: .8 }));
+    const dplate = new THREE_.Mesh(new THREE_.CylinderGeometry(DR, DR + .04, .07, 64), new THREE_.MeshStandardMaterial({ color: 0xa08a6f, roughness: .8 }));
     dplate.position.y = .035; dplate.receiveShadow = true; dplate.castShadow = true; dial.add(dplate);
     const dring = new THREE_.Mesh(new THREE_.TorusGeometry(DR - .06, .02, 8, 96), brass); dring.rotation.x = Math.PI / 2; dring.position.y = .075; dial.add(dring);
     const dring2 = new THREE_.Mesh(new THREE_.TorusGeometry(DR * .6, .01, 8, 80), brassDark); dring2.rotation.x = Math.PI / 2; dring2.position.y = .074; dial.add(dring2);
@@ -161,12 +161,12 @@
       img.src = "img/food/" + kind + ".webp";
     }
     const rimGeo = new THREE_.CylinderGeometry(PR, PR * .9, .09, 48);
-    const rimMat = new THREE_.MeshStandardMaterial({ color: 0xf4ecdc, roughness: .45 });
+    const rimMat = new THREE_.MeshStandardMaterial({ color: 0xd2c8bd, roughness: .45 });
     const faceGeo = new THREE_.CircleGeometry(PR / .92, 64); faceGeo.rotateX(-Math.PI / 2);
     const NH_ = HERO.length, dishes = HERO.map((d, i) => {
       const g = new THREE_.Group();
       const rim = new THREE_.Mesh(rimGeo, rimMat); rim.position.y = .045; rim.castShadow = true; rim.receiveShadow = true; rim.userData.i = i; g.add(rim);
-      const fm = new THREE_.MeshStandardMaterial({ color: 0xf2e8d4, roughness: .6, transparent: true });
+      const fm = new THREE_.MeshStandardMaterial({ color: 0xd2c8bd, roughness: .6, transparent: true });
       const face = new THREE_.Mesh(faceGeo, fm); face.position.y = .092; face.userData.i = i; g.add(face);
       artTexture(d.kind, t => { fm.map = t; fm.color.set(0xffffff); fm.needsUpdate = true; });
       scene.add(g); return g;
