@@ -279,7 +279,7 @@
         /* camera: scroll leans the view from table to top-down clock */
         const e = (elev + scrollP * 38) * D2R, dist = baseDist * (1 - scrollP * .18);
         cam.position.set(0, Math.sin(e) * dist, Math.cos(e) * dist + .2); cam.lookAt(0, .1, .2);
-        cv.style.transform = scrollP ? `translateY(${(-scrollP * 9).toFixed(2)}vh)` : "";
+        cv.style.transform = "";
         R3.render(scene, cam);
         requestAnimationFrame(tick);
       };

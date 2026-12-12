@@ -22,24 +22,16 @@
     const s = el(id); if (!s || s.querySelector(":scope>.wv")) return;
     if (getComputedStyle(s).position === "static") s.style.position = "relative";
     const w = document.createElement("div"); w.className = "wv"; w.setAttribute("aria-hidden", "true"); w.innerHTML = WAVE; s.prepend(w);
+    /* colour of the chapter above (its bottom edge), so the wave is seamless */
+    const ABOVE = { steps: "#ece2cf", kitchen: "#11121b", dine: "#11121b", menu: "#11121b", offers: "#efe6d3", fire: "#ece2cf", nights: "#ddd0b6", impact: "#11121b", end: "#ece2cf" };
+    w.style.color = ABOVE[id] || getComputedStyle(document.body).backgroundColor;
   });
 
-  /* bridges: one line of story and a way to the next chapter */
-  const BR = {
-    own: ["Answers are only step one. Here is the whole day.", "Five steps", "steps"],
-    steps: ["Step three is where the kitchen takes over.", "The kitchen", "kitchen"],
-    kitchen: ["The kitchen cooks four meals a day, each to its own count.", "Meet the mess", "dine"],
-    offers: ["Now the numbers behind the plates.", "Guess & count", "fire"],
-    fire: ["Every meal also has its own rhythm.", "The rhythm", "nights"],
-    nights: ["And the numbers that prove it, honestly.", "Impact", "impact"]
-  };
-  Object.entries(BR).forEach(([id, [line, label, to]]) => {
-    const s = el(id); if (!s) return;
-    const d = document.createElement("div"); d.className = "nx";
-    const PL = { own: ["poha", "idli"], steps: ["roti", "dalt", "samosa"], kitchen: ["rice", "aloogobi"], offers: ["chai", "jamun"], fire: ["pbm", "naan", "salad"], nights: ["sprouts", "tea"] }[id] || [];
-    d.innerHTML = '<div class="pl" aria-hidden="true">' + PL.map(k => '<img src="img/food/' + k + '.webp" alt="" loading="lazy">').join("") + '</div><p></p><a href="#' + to + '"></a>'; d.querySelector('p').textContent = line; d.lastChild.textContent = label;
-    s.appendChild(d);
-  });
+  /* reveal cards as they scroll into view */
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll(".kp>div,.ch2,.card,.cb,.mrow,.fs .h").forEach((n, i) => { n.classList.add("js-rv"); n.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(n); });
+  }
 
   /* chapter rail + progress */
   const rail = document.createElement("nav"); rail.className = "rail"; rail.setAttribute("aria-label", "Chapters");
