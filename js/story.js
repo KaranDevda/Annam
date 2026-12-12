@@ -91,26 +91,24 @@
     readyBoard(); setInterval(readyBoard, 60000);
   }
 
-  /* ───────── gallery (preview → all, with a skip) ───────── */
+  /* ───────── gallery: sideways reel of photo cards ───────── */
   (function gallery() {
-    const grid = el("galGrid"), tog = el("galTog"), box = el("gal"); if (!grid) return;
-    const cap = {}; D.forEach(d => cap[d.kind] = [d.name, MENU.find(x => x.id === d.m).name]);
-    const kinds = ["poha", "dalt", "idli", "pbm", "samosa", "naan", "chai", "jamun", "roti", "sprouts", "salad", "jeera", "aloogobi", "chutney", "rice", "tea"];
-    const items = kinds.filter(k => cap[k]).map(k => ({ src: "img/gallery/" + k + ".webp", t: cap[k][0], s: cap[k][1] }));
-        grid.innerHTML = items.map((x, i) => `<figure class="gi ${i < 8 ? "" : "x"}" tabindex="0" role="button" aria-label="Open photo: ${esc(x.t)}"><img src="${x.src}" alt="${esc(x.t)}" loading="lazy" decoding="async"><figcaption>${esc(x.t)}<small>${esc(x.s)}</small></figcaption></figure>`).join("");
+    const sec = el("gallery"), track = el("grt"); if (!sec || !track) return;
+    const order = ["b", "l", "s", "d"], ds = D.slice().sort((a, b) => order.indexOf(a.m) - order.indexOf(b.m));
+    track.innerHTML = ds.map((d, i) => { const m = mealById(d.m); return `<article class="gc" tabindex="0" role="button" aria-label="Open photo: ${esc(d.name)}" data-i="${i}"><span class="no">${String(i + 1).padStart(2, "0")}</span><img src="img/gallery/${d.kind}.webp" alt="${esc(d.name)}" loading="lazy" decoding="async"><h3>${esc(d.name)}</h3><p>${esc(d.d)}</p><small>${esc(m.name)} · ${fmt(m.start)}</small></article>`; }).join("");
     const lb = document.createElement("div"); lb.className = "gal-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo");
     lb.innerHTML = '<button type="button" aria-label="Close photo">✕</button><div><img alt=""><p></p></div>'; document.body.appendChild(lb);
     const close = () => { lb.classList.remove("on"); window.__lenis && window.__lenis.start(); };
-    const open = f => { lb.querySelector("img").src = f.querySelector("img").src; lb.querySelector("img").alt = f.querySelector("img").alt; lb.querySelector("p").textContent = f.querySelector("img").alt; lb.classList.add("on"); window.__lenis && window.__lenis.stop(); lb.querySelector("button").focus(); };
+    const open = c => { const im = c.querySelector("img"); lb.querySelector("img").src = im.src; lb.querySelector("img").alt = im.alt; lb.querySelector("p").textContent = im.alt; lb.classList.add("on"); window.__lenis && window.__lenis.stop(); lb.querySelector("button").focus(); };
     lb.onclick = e => { if (e.target === lb || e.target.tagName === "BUTTON") close(); };
     addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("on")) close(); });
-    grid.addEventListener("click", e => { const f = e.target.closest(".gi"); if (f) open(f); });
-    grid.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("gi")) { e.preventDefault(); open(e.target); } });
-    tog.addEventListener("click", () => {
-      const on = !box.classList.contains("open"); box.classList.toggle("open", on); tog.setAttribute("aria-expanded", on); tog.textContent = on ? "Show fewer photos" : "View all photos";
-      if (on && g && !reduce) g.from(grid.querySelectorAll(".gi.x"), { opacity: 0, y: 40, scale: .94, duration: .6, stagger: .04, ease: "power3.out", clearProps: "all" });
-      ST && ST.refresh();
-    });
+    track.addEventListener("click", e => { const c = e.target.closest(".gc"); if (c) open(c); });
+    track.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("gc")) { e.preventDefault(); open(e.target); } });
+    const bar = el("grp"), num = el("grn"), cards = [...track.children];
+    const dist = () => Math.max(1, track.scrollWidth - innerWidth + 8);
+    if (g && ST) ST.create({ trigger: sec, start: "top top", end: () => "+=" + Math.round(dist()), pin: true, scrub: .7, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: s => { track.style.transform = `translate3d(${(-s.progress * dist()).toFixed(1)}px,0,0)`; bar.style.width = (s.progress * 100).toFixed(1) + "%"; num.textContent = String(Math.min(cards.length, Math.round(s.progress * (cards.length - 1)) + 1)).padStart(2, "0") + " / " + cards.length; } });
+    document.fonts && document.fonts.ready.then(() => ST && ST.refresh());
   })();
 
   /* ───────── chapter 04: one ribbon, sideways ───────── */
