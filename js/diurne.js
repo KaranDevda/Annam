@@ -48,10 +48,10 @@
   } catch (e) { gl = null; }
 
   const SKY = {
-    b: { az: -62, el: 30, top: "#312e33", bot: "#a08a6f", sun: "#d2c8bd", si: 1.4, hs: "#d2c8bd", hg: "#843613", hi: .55, night: 0 },
-    l: { az: 14, el: 48, top: "#a08a6f", bot: "#d2c8bd", sun: "#d2c8bd", si: 1.1, hs: "#d2c8bd", hg: "#a08a6f", hi: .5, night: 0 },
-    s: { az: 58, el: 27, top: "#843613", bot: "#cb6d0f", sun: "#cb6d0f", si: 1.5, hs: "#d2c8bd", hg: "#843613", hi: .5, night: 0 },
-    d: { az: -38, el: 36, top: "#1d1b1f", bot: "#312e33", sun: "#a08a6f", si: .8, hs: "#a08a6f", hg: "#1d1b1f", hi: .5, night: 1 }
+    b: { az: -62, el: 30, top: "#1b1d2a", bot: "#e2bf7a", sun: "#ece2cf", si: 1.4, hs: "#ece2cf", hg: "#2a2d40", hi: .55, night: 0 },
+    l: { az: 14, el: 48, top: "#e2bf7a", bot: "#ece2cf", sun: "#ece2cf", si: 1.1, hs: "#ece2cf", hg: "#e2bf7a", hi: .5, night: 0 },
+    s: { az: 58, el: 27, top: "#2a2d40", bot: "#c79a45", sun: "#c79a45", si: 1.5, hs: "#ece2cf", hg: "#2a2d40", hi: .5, night: 0 },
+    d: { az: -38, el: 36, top: "#11121b", bot: "#1b1d2a", sun: "#e2bf7a", si: .8, hs: "#e2bf7a", hg: "#11121b", hi: .5, night: 1 }
   };
   const skyOf = () => SKY[mealOf(HERO[cur]).id];
 
@@ -89,7 +89,7 @@
     /* travertine */
     function travertine() {
       const c = document.createElement("canvas"); c.width = c.height = 1024;
-      const g = c.getContext("2d"); g.fillStyle = "#d2c8bd"; g.fillRect(0, 0, 1024, 1024);
+      const g = c.getContext("2d"); g.fillStyle = "#ece2cf"; g.fillRect(0, 0, 1024, 1024);
       let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
       for (let i = 0; i < 380; i++) {
         const y = r() * 1024, h = .6 + r() * 7;
@@ -97,11 +97,11 @@
         g.fillRect(0, y, 1024, h);
       }
       for (let i = 0; i < 90; i++) {
-        const y = r() * 1024; g.fillStyle = `rgba(210,200,189,${.08 + r() * .16})`; g.fillRect(0, y, 1024, .8 + r() * 2);
+        const y = r() * 1024; g.fillStyle = `rgba(236,226,207,${.08 + r() * .16})`; g.fillRect(0, y, 1024, .8 + r() * 2);
       }
       for (let i = 0; i < 620; i++) {
         const x = r() * 1024, y = r() * 1024, w = 2 + r() * 10, h = .8 + r() * 2.2;
-        g.fillStyle = `rgba(132,54,19,${.18 + r() * .3})`; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, 6.3); g.fill();
+        g.fillStyle = `rgba(42,45,64,${.18 + r() * .3})`; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, 6.3); g.fill();
       }
       const t = new THREE_.CanvasTexture(c); t.encoding = THREE_.sRGBEncoding; t.anisotropy = aniso; return t;
     }
