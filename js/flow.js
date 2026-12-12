@@ -36,7 +36,8 @@
   Object.entries(BR).forEach(([id, [line, label, to]]) => {
     const s = el(id); if (!s) return;
     const d = document.createElement("div"); d.className = "nx";
-    d.innerHTML = '<p></p><a href="#' + to + '"></a>'; d.firstChild.textContent = line; d.lastChild.textContent = label;
+    const PL = { own: ["poha", "idli"], steps: ["roti", "dalt", "samosa"], kitchen: ["rice", "aloogobi"], offers: ["chai", "jamun"], fire: ["pbm", "naan", "salad"], nights: ["sprouts", "tea"] }[id] || [];
+    d.innerHTML = '<div class="pl" aria-hidden="true">' + PL.map(k => '<img src="img/food/' + k + '.webp" alt="" loading="lazy">').join("") + '</div><p></p><a href="#' + to + '"></a>'; d.querySelector('p').textContent = line; d.lastChild.textContent = label;
     s.appendChild(d);
   });
 

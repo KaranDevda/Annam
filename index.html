@@ -487,7 +487,7 @@ h1,h2,h3,h4,h5,.h{font-family:var(--disp);letter-spacing:-.01em;font-weight:300}
 @media(max-width:760px){.path5{height:760px}.cyc2{margin-top:20px}}
 
 /* ===== v6: Fraunces + Inter like the live site, Denora for logo and dish names ===== */
-.logo,.logo i,.hero h1,footer .wm,.cov .lg,.wl h3 span,.rbd b,.mi h5,.mc h3,.gc h3,.gi figcaption,.nm h4,.dr h4,#mnm,.pgph h3{font-family:var(--den)!important;font-weight:300;font-style:normal}
+.logo,.logo i,.hero h1,footer .wm,.cov .lg,.wl h3 span,.rbd b,.mc h3,.gc h3,.gi figcaption,.nm h4,.dr h4,#mnm{font-family:var(--den)!important;font-weight:300;font-style:normal}
 .h em,.kit h2 em,.reel h2 em{font-style:italic}
 .hero h1 em{font-style:normal}
 .eyebrow,.btn,.es button{font-family:var(--wide)}
@@ -523,6 +523,47 @@ h1,h2,h3,h4,h5,.h{font-family:var(--disp);letter-spacing:-.01em;font-weight:300}
 .kp .l span,.kp .tg,.kp .l b,.kp .l i{color:var(--c3)}
 .ch2{background:var(--c6);border:0;padding:clamp(18px,2.4vw,30px);border-radius:24px;box-shadow:0 16px 36px rgba(29,27,31,.22)}.ch2 text{fill:var(--c1);opacity:.8}
 .mini{color:var(--c6)}.mini #pot{color:var(--c6)}
+
+/* ===== v7: live-site strip, smaller reel cards, book fonts, compare, impact, bridges ===== */
+.curve,#own .curve{position:absolute;left:0;right:0;top:0;height:48px;background:var(--c6);border-top:2px solid var(--c3);overflow:visible;z-index:3}
+.curve::after{content:"";position:absolute;left:0;right:0;top:100%;height:46px;background:var(--c6);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V16C1200 50 960 -8 720 20S240 52 0 14Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V16C1200 50 960 -8 720 20S240 52 0 14Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+.curve svg{overflow:hidden}
+.curve .cv-t,#own .curve .cv-t,.curve .cv-m{font:800 14px var(--wide);letter-spacing:.2em;text-transform:uppercase}
+.curve .cv-t,#own .curve .cv-t{fill:var(--c1)}.curve .cv-t tspan.s,#own .curve .cv-t tspan.s{fill:var(--c3)}
+#own{padding-top:clamp(120px,15vh,150px)}
+/* book: dish names in Fraunces like the live notebook */
+#menu .mi h5,#menu .pgph h3{font-family:var(--disp)!important;font-weight:300}
+/* reel cards same size as live */
+.gr-track{height:auto}
+.gc{width:clamp(250px,23vw,330px);height:clamp(340px,46vh,396px);border-radius:24px;padding:20px}
+.gc .no{font-size:clamp(54px,5vw,72px);left:18px;top:10px}
+.gc img{width:74%;right:-6%;top:20%;border-width:6px}
+.gc h3{font-size:clamp(22px,1.9vw,28px)}.gc p{font-size:12px;max-width:22ch;margin:4px 0 8px}
+.gr-head{padding-top:clamp(96px,14vh,120px);justify-content:space-between}
+.gr-stage{align-items:center}
+/* compare: readable captions */
+.fs .cap{max-width:40%}.fs .cap h4{font-size:clamp(17px,2.3vw,30px);line-height:1.1;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.fs .cap b{display:inline-block;background:var(--c6);color:var(--c1);padding:5px 11px;border-radius:99px;margin-bottom:8px;font-size:10px}
+.fs .cap.l{left:20px;text-align:left}.fs .cap.r{right:20px}
+.fs .ly::after{background:linear-gradient(180deg,transparent 35%,rgba(29,27,31,.82))}
+/* impact: cream tiles like the live site */
+.kp>div{background:#e9e1d6;border:1.5px solid rgba(160,138,111,.5);color:var(--c6);box-shadow:none}
+.kp .l{color:#5b5348}.kp .n{color:#5b5348}.kp .v{color:var(--c6)}
+.kp>div:first-child,.kp .hl{background:var(--c6);border-color:var(--c6)}
+.kp .hl .l,.kp .hl .n{color:var(--c1)}.kp .hl .v{color:var(--c3)}
+.ch2{background:#f3eee7;border:1.5px solid rgba(160,138,111,.5);box-shadow:none}.ch2 text{fill:#5b5348}.ch2 h4,.ch2 .ct{color:var(--c6)}
+.mini{color:var(--c6)}
+#fsn{color:var(--c6)!important;font-weight:500;opacity:1}
+/* bridges: plates + a proper button */
+.nx{position:relative}
+.nx .pl{flex:0 0 100%;display:flex;justify-content:center;gap:clamp(10px,2vw,22px);margin-bottom:6px}
+.nx .pl img{width:clamp(70px,9vw,118px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--c1);box-shadow:0 14px 28px rgba(0,0,0,.35);animation:plf 5s ease-in-out infinite}
+.nx .pl img:nth-child(1){transform:rotate(-8deg)}.nx .pl img:nth-child(2){margin-top:22px;animation-delay:-1.6s;transform:rotate(5deg)}.nx .pl img:nth-child(3){animation-delay:-3.2s;transform:rotate(-4deg)}
+@keyframes plf{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.nx a{background:var(--c3);border:0;color:#1d1b1f;padding:0 8px 0 22px;gap:12px;min-height:48px;box-shadow:0 10px 24px rgba(203,109,15,.35)}
+.nx a::after{content:"↓";display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#1d1b1f;color:var(--c1);font-size:15px}
+.nx a:hover{background:var(--c1);color:#1d1b1f;border:0}
+@media(prefers-reduced-motion:reduce){.nx .pl img{animation:none}}
 </style></head><body>
 <a class="skip" href="#own">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -551,7 +592,7 @@ h1,h2,h3,h4,h5,.h{font-family:var(--disp);letter-spacing:-.01em;font-weight:300}
 <div hidden><div id="tk"></div></div>
 </section>
 
-<section class="sec own" id="own"><section class="curve" id="curve" aria-label="Eat or skip. Waste less."><svg viewBox="0 0 1440 120" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true"><path id="cvp" d="M-100,78 C300,52 600,100 960,72 S1400,58 1560,78" fill="none"/><text id="cvm" class="cv-m" xml:space="preserve"></text><text class="cv-t" xml:space="preserve"><textPath id="cvt" href="#cvp" startOffset="0"></textPath></text></svg></section><div class="ctr rv"><div class="eyebrow">Your day</div><h2 class="h">Set your <em>own table</em></h2><p class="sub">Tell the mess before each meal: I'll eat, or I'll skip. Your table fills with only what you'll actually eat, and the kitchen cooks to the count.</p></div>
+<section class="sec own" id="own"><section class="curve" id="curve" aria-label="Eat or skip. Waste less."><svg viewBox="0 0 1440 48" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true"><path id="cvp" d="M-100,29 L1700,29" fill="none"/><text id="cvm" class="cv-m" xml:space="preserve"></text><text class="cv-t" xml:space="preserve"><textPath id="cvt" href="#cvp" startOffset="0"></textPath></text></svg></section><div class="ctr rv"><div class="eyebrow">Your day</div><h2 class="h">Set your <em>own table</em></h2><p class="sub">Tell the mess before each meal: I'll eat, or I'll skip. Your table fills with only what you'll actually eat, and the kitchen cooks to the count.</p></div>
 <div class="grid"><div class="t2" id="t2"><div class="empty" id="t2e">Nothing answered yet</div></div>
 <div class="side"><div class="days" id="odays" role="group" aria-label="Day"></div><div id="olist" style="display:grid;gap:10px"></div>
 <div class="ticket" aria-live="polite"><h5>Your day</h5><ul id="tl"></ul><div class="tt"><span>Eating / skipping</span><b id="tt">0 / 0</b></div><a class="btn y" href="#kitchen" style="width:100%">See what the kitchen cooks</a><p class="e" style="margin-top:10px">A skip is an intention signal for the kitchen, not proof that food was saved. Saved food is only counted from kitchen logs.</p><button type="button" class="rst" id="rst">Reset my choices</button></div></div></div></section>
@@ -926,9 +967,9 @@ $("#nin").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.prev
 /* ---------- impact + kitchen log ---------- */
 function niceMax(v){const e=Math.pow(10,Math.floor(Math.log10(v))),r=v/e,s=r<=1?1:r<=2?2:r<=5?5:10;return s*e}
 function bars(el,data,h,label){const w=Math.max(260,Math.floor(el.clientWidth-36||300)),pl=40,pr=8,pt=16,pb=28,iw=w-pl-pr,ih=h-pt-pb,mx=niceMax(Math.max(...data.map(d=>d.v),1)),n=data.length,sl=iw/n,bw=Math.min(40,sl*.58);
- let g="";for(let i=0;i<=4;i++){const y=pt+ih-ih*i/4;g+=`<line x1="${pl}" x2="${w-pr}" y1="${y}" y2="${y}" stroke="rgba(160,138,111,.35)"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${fmtN(mx*i/4)}</text>`}
- const b=data.map((d,i)=>{const bh=d.v/mx*ih,x=pl+sl*i+(sl-bw)/2,y=pt+ih-bh;return`<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(bh,d.v?2:0)}" rx="3" fill="${d.hi?"#d2c8bd":"#cb6d0f"}"/>${sl>=34?`<text x="${x+bw/2}" y="${y-4}" text-anchor="middle">${d.v?fmtN(d.v):""}</text>`:""}<text x="${x+bw/2}" y="${h-8}" text-anchor="middle">${d.l}</text>`}).join("");
- el.innerHTML=`<h4 style="font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d2c8bd;margin-bottom:8px">${esc(label)}</h4><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${g}${b}</svg>`}
+ let g="";for(let i=0;i<=4;i++){const y=pt+ih-ih*i/4;g+=`<line x1="${pl}" x2="${w-pr}" y1="${y}" y2="${y}" stroke="rgba(160,138,111,.45)"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${fmtN(mx*i/4)}</text>`}
+ const b=data.map((d,i)=>{const bh=d.v/mx*ih,x=pl+sl*i+(sl-bw)/2,y=pt+ih-bh;return`<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(bh,d.v?2:0)}" rx="3" fill="${d.hi?"#843613":"#cb6d0f"}"/>${sl>=34?`<text x="${x+bw/2}" y="${y-4}" text-anchor="middle">${d.v?fmtN(d.v):""}</text>`:""}<text x="${x+bw/2}" y="${h-8}" text-anchor="middle">${d.l}</text>`}).join("");
+ el.innerHTML=`<h4 style="font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1d1b1f;margin-bottom:8px">${esc(label)}</h4><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${g}${b}</svg>`}
 let km=(nowMeal()||mealById("l")).id;
 function renderImpact(){const v=verified(),wk=countChoices(weekKeys());
  $("#k1").textContent=fmtN(v.plates)+" plates saved (verified)";$("#k2").textContent="≈ "+fmtN(v.kg)+" kg of food";$("#k3").textContent=v.logs+" kitchen logs ("+v.own+" yours)";$("#k4").textContent="Est. ₹"+fmtN(v.rs)+" · est. "+fmtN(v.co2)+" kg CO₂e";$("#k5").textContent=S.demo?"Includes sample (demo) logs":"Your own logs only";
