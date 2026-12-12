@@ -458,6 +458,34 @@ h1,h2,h3,h4,h5,.h{font-family:var(--disp);letter-spacing:-.02em}
 .nc .bar{border-radius:0 0 20px 20px}.nc.on .bar{border-radius:0}
 .nrail{padding:30px 0 70px}
 @media(min-width:1000px) and (max-height:800px){.mrow p{display:none}.mrow{padding:6px 12px}.t2{width:min(100%,46vh)}#own .h{font-size:34px}}
+
+/* ===== v5 ===== */
+#own{position:relative}
+#own .curve,.curve{position:absolute;left:0;right:0;top:0;bottom:auto;height:clamp(70px,7vw,96px);background:none;z-index:2}
+#own .curve .cv-t{fill:var(--c6)}#own .curve .cv-t tspan.s{fill:var(--c3)}
+@media(min-width:1000px){#own{padding-top:clamp(120px,15vh,150px)}}
+@media(max-width:999px){#own{padding-top:110px}}
+/* five steps: breathing room */
+.stk{padding-top:clamp(96px,13vh,130px);gap:clamp(14px,3vh,34px)}
+.stk-h .sub{margin-top:14px}
+.path5{margin-top:clamp(70px,11vh,120px);min-height:clamp(260px,40vh,420px);flex:none;height:clamp(260px,40vh,420px)}
+@media(max-width:760px){.path5{margin-top:20px;height:760px}}
+.rot{min-width:0;width:5.8ch}
+/* compare caption on tan */
+#fsn{color:var(--c6);opacity:.9;font-weight:500}
+/* menu book: paper look, brought back */
+.bk{background:radial-gradient(80% 60% at 50% 40%,#fffdf8,#efe6d3)}
+.bk .ghost{display:grid;color:rgba(27,29,42,.05)}
+.bk .bt .h{color:#1b1d2a}.bk .bt .h em,.bk .eyebrow .ch,.bk .eyebrow{color:#b8924a}
+.face{background:linear-gradient(90deg,#e1d8b6 0,#f6f0dc 7%,#f4eed6 100%);color:#1b1d2a;box-shadow:inset 0 0 0 1px rgba(120,70,30,.08)}
+.face.back{background:linear-gradient(270deg,#e1d8b6 0,#f6f0dc 7%,#f4eed6 100%)}
+.face.cov{background:radial-gradient(circle at 50% 40%,#2e3350,#11121b);color:#fff;box-shadow:inset 0 0 0 6px #11121b,inset 0 0 0 8px #b8924a}
+.cov .lg{color:#b8924a}.endc{background:linear-gradient(90deg,#0c0d14,#1a1c2c)}
+.face h3,.face h5,.pgl h3,.mi h5,.wl h3{color:#1b1d2a}.face h3 em,.pgph h3 em,.wl h3 span{color:#b8924a!important}
+.face .ch,.mi b{color:#b8924a}.face p,.mi p,.pgph p{color:#6b6354}.wl p{color:#4a4337}
+.chips .ar{background:#1b1d2a;color:#fff}.cr{border-color:#1b1d2a}.cr button{color:#1b1d2a}.cr button.on{background:#b8924a;color:#1b1d2a}
+.path5{height:clamp(240px,35vh,360px);min-height:0}.cyc2{margin-top:clamp(40px,7vh,70px)}.stk{justify-content:flex-start}
+@media(max-width:760px){.path5{height:760px}.cyc2{margin-top:20px}}
 </style></head><body>
 <a class="skip" href="#own">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -484,9 +512,9 @@ h1,h2,h3,h4,h5,.h{font-family:var(--disp);letter-spacing:-.02em}
 <p class="hint">Drag the table · tap a dish to see what's inside</p></div>
 <div class="open" id="open"><i></i><span id="opent"></span></div>
 <div hidden><div id="tk"></div></div>
-<section class="curve" id="curve" aria-label="Eat or skip. Waste less."><svg viewBox="0 0 1440 140" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true"><path id="cvp" d="M-100,78 C260,8 600,150 960,70 S1400,20 1560,70" fill="none"/><text id="cvm" class="cv-m" xml:space="preserve"></text><text class="cv-t" xml:space="preserve"><textPath id="cvt" href="#cvp" startOffset="0"></textPath></text></svg></section></section>
+</section>
 
-<section class="sec own" id="own"><div class="ctr rv"><div class="eyebrow">Your day</div><h2 class="h">Set your <em>own table</em></h2><p class="sub">Tell the mess before each meal: I'll eat, or I'll skip. Your table fills with only what you'll actually eat, and the kitchen cooks to the count.</p></div>
+<section class="sec own" id="own"><section class="curve" id="curve" aria-label="Eat or skip. Waste less."><svg viewBox="0 0 1440 140" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true"><path id="cvp" d="M-100,78 C260,8 600,150 960,70 S1400,20 1560,70" fill="none"/><text id="cvm" class="cv-m" xml:space="preserve"></text><text class="cv-t" xml:space="preserve"><textPath id="cvt" href="#cvp" startOffset="0"></textPath></text></svg></section><div class="ctr rv"><div class="eyebrow">Your day</div><h2 class="h">Set your <em>own table</em></h2><p class="sub">Tell the mess before each meal: I'll eat, or I'll skip. Your table fills with only what you'll actually eat, and the kitchen cooks to the count.</p></div>
 <div class="grid"><div class="t2" id="t2"><div class="empty" id="t2e">Nothing answered yet</div></div>
 <div class="side"><div class="days" id="odays" role="group" aria-label="Day"></div><div id="olist" style="display:grid;gap:10px"></div>
 <div class="ticket" aria-live="polite"><h5>Your day</h5><ul id="tl"></ul><div class="tt"><span>Eating / skipping</span><b id="tt">0 / 0</b></div><a class="btn y" href="#kitchen" style="width:100%">See what the kitchen cooks</a><p class="e" style="margin-top:10px">A skip is an intention signal for the kitchen, not proof that food was saved. Saved food is only counted from kitchen logs.</p><button type="button" class="rst" id="rst">Reset my choices</button></div></div></div></section>
