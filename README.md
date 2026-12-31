@@ -1,10 +1,35 @@
+<p align="center">
+  <img src="docs/media/banner.webp" width="100%" alt="Annam banner: Eat or skip. Waste less.">
+</p>
+
 # Annam
+
+<p>
+  <img src="https://img.shields.io/badge/JavaScript-vanilla-d9a520?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript vanilla">
+  <img src="https://img.shields.io/badge/Three.js-r149-111111?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js r149">
+  <img src="https://img.shields.io/badge/Build_step-none-0f3b2c?style=flat-square" alt="Build step none">
+</p>
 
 **Eat or skip. Waste less.** A campus food-waste reduction platform that helps hostel mess kitchens prepare the right quantity of food by collecting meal intentions from students. Built for the Embarko Student Challenge (`#DeployWithEmbarko`).
 
 > "Our mess cooks without knowing how many of us will actually eat, and the extra food gets thrown away."
 
 Annam is **not** a delivery, ordering or marketplace app.
+
+## See it
+
+**[Open the live site](https://karandevda.github.io/Annam/)** · [Open the app](https://karandevda.github.io/Annam/app/)
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/home.webp" width="100%" alt="Annam home page: a round stone table with eight dishes and a sundial"><br><b>Home page</b><br>A 3D table that follows the meal of the day.</td>
+    <td width="50%"><img src="docs/media/app.webp" width="100%" alt="The Annam app on a laptop, showing today's meals"><br><b>The app</b><br>Today's meals, the weekly menu, the kitchen view and impact.</td>
+  </tr>
+</table>
+
+<p align="center"><img src="docs/media/phone.webp" width="260" alt="The Annam app on a phone"></p>
+
+The counts shown are sample data.
 
 ## How it works
 
@@ -152,7 +177,7 @@ Edit the config block at the top of the `<script>` in `app/index.html` (the home
 - **Works today:** the full student, kitchen and impact flow runs in one browser, on phones, tablets and desktops.
 - **Multi-user sync is not built.** Each device keeps its own data, so students and the kitchen on different phones do not see each other's responses. Real live headcounts need a shared database (for example Supabase or Firebase): replace `load()` / `save()` in the script with calls to the backend and subscribe to response changes.
 - **Sample data:** other students' counts, sample kitchen logs and community figures are demo data, labelled as such.
-- **No automated tests** and no live demo URL in this repo yet.
+- **No automated tests** yet.
 
 ## Photo credits
 
